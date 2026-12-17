@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tag tab</title>
+  <link rel="stylesheet" href="tag-dialog.css">
+</head>
+<body>
+  <div class="card">
+    <h1 id="dialogHeading">Tags for this tab</h1>
+    <p id="tabTitle" class="tab-title"></p>
+    <p id="tabUrl" class="tab-url"></p>
+
+    <div id="unsupportedMsg" class="unsupported" hidden></div>
+
+    <form id="tagForm">
+      <input
+        type="text"
+        id="tagsInput"
+        class="tags-input"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <p id="dialogHint" class="hint"></p>
+
+      <div id="existingWrap" class="existing-wrap" hidden>
+        <span id="existingLabel" class="existing-label"></span>
+        <div id="existingChips" class="chips"></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save</button>
+        <button type="button" id="clearBtn" class="btn btn-danger">Clear</button>
+        <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+  <script src="tag-dialog.js"></script>
+</body>
+</html>

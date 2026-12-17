@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Grouper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2 data-i18n="headingOpenTabs">Open tabs</h2>
+      <div class="header-right">
+        <button id="guideToggleBtn" type="button" class="guide-toggle-btn" title="User guide & quick examples" aria-expanded="false" aria-controls="guidePanel">
+          <span aria-hidden="true">?</span>
+          <span data-i18n="guideBtnLabel">Guide</span>
+        </button>
+        <span id="totalBadge" class="total-badge">0</span>
+      </div>
+    </div>
+
+    <section id="guidePanel" class="guide-panel" hidden>
+      <div class="guide-header">
+        <strong data-i18n="guideTitle">Quick Guide &amp; Examples</strong>
+        <button id="guideCloseBtn" type="button" class="guide-close-btn" aria-label="Close">×</button>
+      </div>
+      <ul class="guide-list">
+        <li><strong data-i18n="guideItemSearchTitle">Search &amp; jump:</strong> <span data-i18n="guideItemSearchDesc">Type title, domain, URL or tag. Press Enter to jump straight to the first match, or click any tab row to bring it to the front.</span></li>
+        <li><strong data-i18n="guideItemModesTitle">3 grouping modes:</strong> <span data-i18n="guideItemModesDesc">Switch between Domain (github.com), Domain + /path (github.com/org), or manual Tags. Enable 'all open windows' to scan everything at once.</span></li>
+        <li><strong data-i18n="guideItemActionsTitle">Per-group controls:</strong> <span data-i18n="guideItemActionsDesc">Use Group (sort in current window), Window (move to a new window), Keep 1 (close duplicates), or Close all.</span></li>
+        <li><strong data-i18n="guideItemTagsTitle">Multi-tags (local):</strong> <span data-i18n="guideItemTagsDesc">Right-click the extension icon or any page → 'Apply tag to this tab' (with quick chips for existing tags), or click 'tag' on a tab inside any group. Comma-separated words, saved locally and shared by identical URLs.</span></li>
+      </ul>
+      <div class="guide-examples">
+        <div class="guide-examples-title" data-i18n="guideExamplesTitle">Quick examples</div>
+        <div class="guide-ex-item" data-i18n="guideEx1">Clean duplicates: click Keep 1 next to a domain with 6 tabs.</div>
+        <div class="guide-ex-item" data-i18n="guideEx2">Focus a project: right-click any doc or console → 'Apply tag to this tab' (e.g. project), then switch to By tag and click Window.</div>
+        <div class="guide-ex-item" data-i18n="guideEx3">Merge chaos: click Merge into 1 window to gather all tabs here.</div>
+      </div>
+    </section>
+
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search by title, domain or URL..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" hidden>×</button>
+    </div>
+
+    <div class="options">
+      <div class="option-group">
+        <label class="radio-row">
+          <input type="radio" name="mode" value="domain" checked>
+          <span id="modeDomainLabel">Domain only (e.g. <code>github.com</code>)</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="mode" value="domain_path">
+          <span id="modeDomainPathLabel">Domain + /path (e.g. <code>github.com/org</code>)</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="mode" value="tag">
+          <span data-i18n="modeTag">By tag (manual, multiple)</span>
+        </label>
+      </div>
+      <label class="check-row scope-toggle">
+        <input type="checkbox" id="allWindows">
+        <span id="scopeAllWindowsLabel">Analyze <strong>all open windows</strong></span>
+      </label>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-header">
+        <span data-i18n="colGroup">Group</span>
+        <span data-i18n="colActions">Actions</span>
+      </div>
+      <div id="summaryList" class="summary-list">
+        <div class="empty-state" data-i18n="loadingTabs">Loading tabs...</div>
+      </div>
+    </div>
+
+    <div class="window-actions">
+      <label class="check-row">
+        <input type="checkbox" id="minTwo" checked>
+        <span data-i18n="minTwoLabel">For bulk actions, apply only if 2 or more</span>
+      </label>
+      <div class="actions">
+        <button id="groupBtn" class="btn-primary" data-i18n="btnGroupWindow">Group in window</button>
+        <button id="moveAllBtn" class="btn-accent" data-i18n="btnSplitWindows">Split into windows</button>
+      </div>
+      <div class="actions">
+        <button id="mergeAllBtn" class="btn-secondary" data-i18n="btnMergeAll">Merge into 1 window</button>
+        <button id="ungroupBtn" class="btn-secondary" data-i18n="btnUngroupAll">Ungroup all</button>
+      </div>
+    </div>
+
+    <p id="status" class="status"></p>
+
+    <footer class="support-footer">
+      <a
+        id="donateLink"
+        class="donate-btn"
+        href="https://paypal.me/adm3j1"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="PayPal"
+      >
+        <span class="donate-heart" aria-hidden="true">♥</span>
+        <span data-i18n="donateBtn">Donate here</span>
+      </a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
